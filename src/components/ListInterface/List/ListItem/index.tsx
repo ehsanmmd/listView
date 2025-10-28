@@ -1,0 +1,31 @@
+import { Pencil, Trash } from "@phosphor-icons/react";
+import type { ListItemProps } from "../../type";
+
+const ListItem = ({ title, subtitle, date }: ListItemProps) => {
+  return (
+    <div className="flex flex-col items-start border m-2 p-2 rounded-lg w-100 h-50 shrink-0">
+      {/* Header */}
+      <div className="flex items-center justify-between w-full">
+        <h1 className="text-xl font-bold">{title}</h1>
+        <div>
+          <button className="text-blue-500 p-2 rounded-lg cursor-pointer">
+            <Pencil />
+          </button>
+          <button className=" text-red-500 p-2 rounded-lg cursor-pointer">
+            <Trash />
+          </button>
+        </div>
+      </div>
+      {/* Main Content */}
+      <div className="flex-1 p-2">
+        <p className="text-sm text-gray-500">{subtitle}</p>
+      </div>
+      {/* Footer */}
+      <div>
+        <p className="text-sm text-gray-500">{date}</p>
+      </div>
+    </div>
+  );
+};
+
+export default ListItem;
