@@ -5,10 +5,10 @@ const ListItem = ({ id, title, subtitle, date, onEdit, onDelete }: ListItemProps
 
 
   return (
-    <div className="flex flex-col items-start border m-2 p-2 rounded-lg w-100 h-50 shrink-0">
+    <div className="flex flex-col items-start border border-gray-400 m-2 p-2 rounded-lg w-100 h-50 shrink-0">
       {/* Header */}
       <div className="flex items-center justify-between w-full">
-        <h1 className="text-xl font-bold">{title}</h1>
+        <h1 className="text-xl font-bold text-gray-700">{title}</h1>
         <div>
           <button className="text-blue-500 p-2 rounded-lg cursor-pointer" onClick={() => onEdit?.(id)}>
             <Pencil />

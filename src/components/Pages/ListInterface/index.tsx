@@ -1,10 +1,11 @@
+import { useState } from "react";
+
 import List from "./List";
 import AddNew from "./AddNew";
-import { useState } from "react";
 import type { ListItemProps } from "./type";
-import Button from "../Button";
 import Confirm from "./Confirm";
 import { INITIAL_ITEMS } from "./constants";
+import Button from "../../Atoms/Button";
 
 const ListInterface = () => {
   const [listItems, setListItems] = useState<ListItemProps[]>(INITIAL_ITEMS);
@@ -86,7 +87,9 @@ const ListInterface = () => {
     <div className="flex flex-col items-center gap-4 h-screen">
       <h1 className="text-2xl font-bold m-2">List Interface</h1>
 
-      <Button onClick={onAddNewClick}>Add New</Button>
+      <Button onClick={onAddNewClick} className="w-60">
+        Add New
+      </Button>
       <AddNew
         onAddNew={handleAddNew}
         editingItem={editingItem}

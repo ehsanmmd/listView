@@ -1,4 +1,4 @@
-import ListInterface from "./components/ListInterface";
+import ListInterface from "./components/Pages/ListInterface";
 
 function App() {
   return <ListInterface />;

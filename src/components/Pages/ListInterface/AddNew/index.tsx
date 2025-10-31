@@ -1,6 +1,4 @@
-import Button from "../../Button";
-import Modal from "../../Modal";
-import ControlledInput from "../../ControlledInput";
+import { useEffect } from "react";
 import {
   useForm,
   type FieldValue,
@@ -8,10 +6,13 @@ import {
   type SubmitHandler,
 } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
+
+import Modal from "../../../Molecules/Modal";
 import schema from "./validation";
-import ControlledTextArea from "../../ControlledTextArea";
 import type { ListItemProps } from "../type";
-import { useEffect } from "react";
+import ControlledInput from "../../../Atoms/ControlledInput";
+import ControlledTextArea from "../../../Atoms/ControlledTextArea";
+import Button from "../../../Atoms/Button";
 
 interface Props {
   onAddNew: (item: ListItemProps) => void;

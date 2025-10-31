@@ -1,5 +1,5 @@
-import Button from "../../Button";
-import Modal from "../../Modal";
+import Button from "../../../Atoms/Button";
+import Modal from "../../../Molecules/Modal";
 
 interface Props {
   message: string;
