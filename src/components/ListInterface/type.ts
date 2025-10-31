@@ -3,4 +3,6 @@ export interface ListItemProps {
   title: string;
   subtitle: string;
   date: string;
+  onEdit?: (id: number) => void;
+  onDelete?: (id: number) => void;
 }

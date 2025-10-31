@@ -55,11 +55,17 @@ const ListInterface = () => {
     setListItems([item, ...listItems]);
   };
 
+  const handleEdit = (id: number) => {};
+
+  const handleDelete = (id: number) => {
+    setListItems(listItems.filter((item) => item.id !== id));
+  };
+
   return (
     <div className="flex flex-col items-center gap-4 h-screen">
       <h1 className="text-2xl font-bold m-2">List Interface</h1>
       <AddNew onAddNew={handleAddNew} />
-      <List listItems={listItems} />
+      <List listItems={listItems} onEdit={handleEdit} onDelete={handleDelete} />
     </div>
   );
 };
