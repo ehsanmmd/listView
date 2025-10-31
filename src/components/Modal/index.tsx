@@ -15,7 +15,7 @@ const Modal = ({ isOpen, onRequestClose, contentLabel, children }: Props) => {
       contentLabel={contentLabel}
       style={{
         overlay: { backgroundColor: "rgba(0, 0, 0, 0.5)" },
-        content: { width: "50%", height: "fit-content", margin: "auto" },
+        content: { width: "40%", height: "fit-content", margin: "auto" },
       }}
     >
       {children}

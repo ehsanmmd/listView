@@ -1,4 +1,3 @@
-import { useState } from "react";
 import Button from "../../Button";
 import Modal from "../../Modal";
 import ControlledInput from "../../ControlledInput";
@@ -12,18 +11,20 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import schema from "./validation";
 import ControlledTextArea from "../../ControlledTextArea";
 import type { ListItemProps } from "../type";
+import { useEffect } from "react";
 
 interface Props {
   onAddNew: (item: ListItemProps) => void;
+  editingItem: ListItemProps | null;
+  openModal: boolean;
+  onCloseModal: () => void;
 }
 
-const AddNew = ({ onAddNew }: Props) => {
-  const [modalOpen, setModalOpen] = useState(false);
-
+const AddNew = ({ onAddNew, editingItem, openModal, onCloseModal }: Props) => {
   const { handleSubmit, control, reset } = useForm<FieldValue<FieldValues>>({
     defaultValues: {
-      title: "",
-      subtitle: "",
+      title: editingItem?.title ?? "",
+      subtitle: editingItem?.subtitle ?? "",
     },
     resolver: yupResolver(schema),
   });
@@ -41,20 +42,29 @@ const AddNew = ({ onAddNew }: Props) => {
         minute: "2-digit",
       }),
     });
-    setModalOpen(false);
+    onCloseModal();
     reset();
   };
 
-  const handleClick = () => {
-    setModalOpen(true);
-  };
+  useEffect(() => {
+    if (editingItem) {
+      reset({
+        title: editingItem.title,
+        subtitle: editingItem.subtitle,
+      });
+    } else {
+      reset({
+        title: "",
+        subtitle: "",
+      });
+    }
+  }, [editingItem, reset, openModal]);
 
   return (
     <div>
-      <Button onClick={handleClick}>Add New</Button>
       <Modal
-        isOpen={modalOpen}
-        onRequestClose={() => setModalOpen(false)}
+        isOpen={openModal}
+        onRequestClose={onCloseModal}
         contentLabel="Modal"
       >
         <div>
@@ -77,7 +87,7 @@ const AddNew = ({ onAddNew }: Props) => {
               <Button submit className="w-40">
                 Add
               </Button>
-              <Button onClick={() => setModalOpen(false)} className="w-40">
+              <Button onClick={onCloseModal} className="w-40">
                 Cancel
               </Button>
             </div>
