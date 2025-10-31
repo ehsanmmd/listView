@@ -1,6 +1,9 @@
 import List from "./List";
+import AddNew from "./AddNew";
+import { useState } from "react";
+import type { ListItemProps } from "./type";
 
-const listItems = [
+const initialItems: ListItemProps[] = [
   {
     id: 1,
     title: "Item 1",
@@ -46,9 +49,16 @@ const listItems = [
 ];
 
 const ListInterface = () => {
+  const [listItems, setListItems] = useState<ListItemProps[]>(initialItems);
+
+  const handleAddNew = (item: ListItemProps) => {
+    setListItems([item, ...listItems]);
+  };
+
   return (
     <div className="flex flex-col items-center gap-4 h-screen">
       <h1 className="text-2xl font-bold m-2">List Interface</h1>
+      <AddNew onAddNew={handleAddNew} />
       <List listItems={listItems} />
     </div>
   );
